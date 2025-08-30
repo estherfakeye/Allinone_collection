@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shopping Website</title>
+  <style>
+    body {
+      background: radial-gradient(circle at top left, #d4a5ff, transparent),
+                radial-gradient(circle at top right, #a5d8ff, transparent),
+                radial-gradient(circle at bottom left, #a5ffd6, transparent),
+                radial-gradient(circle at bottom right, #ffd6e0, transparent);
+      background-blend-mode: screen;
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(135deg, #f3e8ff, #e9d5ff); /* Light purple gradient */
+    }
+
+    header {
+      background: radial-gradient(circle at top left, #d4a5ff, transparent),
+                radial-gradient(circle at top right, #a5d8ff, transparent),
+                radial-gradient(circle at bottom left, #a5ffd6, transparent),
+                radial-gradient(circle at bottom right, #ffd6e0, transparent);
+      background-blend-mode: screen;
+      padding: 1.5rem;
+      text-align: center;
+      font-size: clamp(18px, 5vw, 32px); 
+      font-weight: bold;
+      letter-spacing: 1px;
+      word-wrap: break-word;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    }
+
+    /* ✅ Search + Category Bar */
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      margin: 15px;
+    }
+    .filters input, .filters select {
+      padding: 8px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 16px;
+    }
+
+    .products {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 1.5rem;
+      padding: 2rem;
+    }
+
+    .product {
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      text-align: center;
+      padding: 1rem;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .product:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    }
+
+    .product img {
+      width: 100%;
+      height: auto;
+      border-radius: 10px;
+    }
+
+    .product h3 {
+      margin: 0.5rem 0;
+      font-size: 1.2rem;
+      color: #4c1d95;
+    }
+
+    .product button {
+      background: #7c3aed;
+      color: white;
+      border: none;
+      padding: 0.7rem 1.2rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 1rem;
+      transition: background 0.3s ease, transform 0.2s ease;
+    }
+
+    .product button:hover {
+      background: #6d28d9;
+      transform: scale(1.05);
+    }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .products { grid-template-columns: repeat(3, 1fr); }
+    }
+    @media (max-width: 768px) {
+      .products { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 480px) {
+      .products { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    ALLINONE_COLLECTION 
+  </header>
+
+  <!-- ✅ Search + Category Filters -->
+  <div class="filters">
+    <input type="text" id="search" placeholder="Search products...">
+    <select id="category">
+      <option value="all">All Categories</option>
+      <option value="skincare">Skincare</option>
+      <option value="perfume">Perfume</option>
+      <option value="fashion">Fashion</option>
+      <option value="accessories">Accessories</option>
+    </select>
+  </div>
+
+  <section class="products" id="product-list">
+    <!-- Example Product with category -->
+    <div class="product" data-category="skincare">
+      <img src="imagess/simple.jpg" alt="Denim Jacket">
+      <h3>Simple skincare set</h3>
+         <p>₦ 22,000</p>
+      <button onclick="payWithPaystack(22000)">Buy Now</button>
+    </div>
+
+    <div class="product" data-category="perfume">
+      <img src="imagess/Confetti body.jpeg" alt="Body Spray">
+      <h3>Confetti body spray</h3>
+         <p>₦4500 each </p>
+      <button onclick="payWithPaystack(4500)">Buy Now</button>
+    </div>
+
+    <div class="product" data-category="skincare">
+      <img src="imagess/oil.jpg" alt="Cream">
+      <h3>Portable and softened hand cream</h3>
+         <p>₦1000</p>
+      <button onclick="payWithPaystack(1000)">Buy Now</button>
+    </div>
+
+    <div class="product" data-category="fashion">
+      <img src="imagess/pp.jpeg" alt="Top">
+      <h3>Ladies long sleeve top</h3>
+  <p>₦2000</p>
+      <button onclick="payWithPaystack(2000)">Buy Now</button>
+    </div>
+
+    <div class="product" data-category="accessories">
+      <img src="imagess/ph.jpeg" alt="Phone Holder">
+      <h3>Phone suction holder</h3>
+         <p>₦1500</p>
+      <button onclick="payWithPaystack(1500)">Buy Now</button>
+      
+    </div>
+
+    <div class="product">
+       <img src="imagess/body spray.jpg" alt="Leather Boots">
+    <h3>Kaly 50 ml perfume</h3>
+       <p>₦10,000</p>
+<button onclick="payWithPaystack(10000)">Buy Now</button>
+    </div>
+    
+    <!-- Product 3 -->
+    <div class="product">
+       <img src="imagess/sk.jpeg" alt="Leather Boots">
+    <h3>Body mist 3000 each</h3>
+     <p>₦3000 each</p>
+<button onclick="payWithPaystack(3000)">Buy Now</button>
+    </div>
+    
+    <!-- Product 3 -->
+    <div class="product">
+       <img src="imagess/mk.jpeg" alt="Leather Boots">
+    <h3>Karis body spray </h3>
+      <p>₦5000 each </p>
+      <button onclick="payWithPaystack(5000)">Buy Now</button>
+    </div>
+    
+    <!-- Product 3 -->
+    <div class="product">
+     <img src="imagess/ms.jpeg" alt="Leather Boots">
+    <h3>Tag roll on</h3>
+     <p>₦2000</p>
+     <button onclick="payWithPaystack(2000)">Buy Now</button>
+    </div>
+    
+    <!-- Product 3 -->
+    <div class="product">
+      <img src="imagess/cmd.jpeg" alt="Leather Boots">
+    <h3>Enchanteur roll on</h3>
+     <p>3000/p>
+<button onclick="payWithPaystack(3000)">Buy Now</button>
+    </div>
+    
+    <!-- Product 3 -->
+    <div class="product">
+      <img src="imagess/perfume.jpg" alt="Cargo Pants">
+    <h3>My love perfume </h3>
+        <p>₦5000</p>
+      <button onclick="payWithPaystack(5000)">Buy Now</button>
+    </div>
+    
+    <!-- Product 3 -->
+    <div class="product">
+      <img src="imagess/skincare.jpg" alt="Hoodie Sweatshirt">
+    <h3>Soft hand cream </h3>
+        <p>₦1200 each </p>
+      <button onclick="payWithPaystack(1200)">Buy Now</button>
+   
+    </div>
+    
+    <!-- Product 3 -->
+    <div class="product">
+     <img src="imagess/perfume.jpg" alt="Summer Dress">
+    <h3>Summer Dress</h3>
+        <p>₦5500</p>
+  <button onclick="payWithPaystack(5500)">Buy Now</button>
+    </div>
+    
+
+
+      <div class="product">
+    <img src="imagess/spray.jpg" alt="Flannel Shirt">
+    <h3>Nice feminine perfume combo</h3>
+    <p>₦13,000</p>
+    <button onclick="payWithPaystack(13000)">Buy Now</button>
+  </div>
+
+    <!-- Product 3 -->
+    <div class="product">
+      <img src="imagess/np.jpeg" alt="Summer Dress">
+    <h3>Sure Antiperspirant</h3>
+      <p>₦6000</p>
+      <button onclick="payWithPaystack(6000)">Buy Now</button>
+    </div>
+    
+    <!-- Product 3 -->
+    <div class="product">
+      <img src="imagess/as.jpeg" alt="Summer Dress">
+    <h3>Mini pocket perfume </h3>
+     <p>₦1800 each</p>
+      <button onclick="payWithPaystack(1800)">Buy Now</button>
+    </div>
+    
+    <!-- Product 3 -->
+    <div class="product">
+       <img src="imagess/hn.jpeg" alt="Summer Dress">
+    <h3>Escape body mist </h3>
+      <button onclick="payWithPaystack(5000)">Buy Now</button>
+       <p>₦5000</p>
+    </div>
+  </div>
+<div class="product">
+    <img src="imagess/pl.jpeg" alt="Summer Dress">
+    <h3>Long lasting perfume oil </h3>
+        <p>₦5500</p>
+  <button onclick="payWithPaystack(5500)">Buy Now</button>
+  </div>
+<div class="product">
+    <img src="imagess/lp.jpeg" alt="Summer Dress">
+    <h3>Riggs body spray 5000</h3>
+     <p>₦5000</p>
+  <button onclick="payWithPaystack(5500)">Buy Now</button>
+  </div>
+
+<div class="product">
+    <img src="imagess/ey.jpeg" alt="Summer Dress">
+    <h3>Eye mask </h3>
+  <p>₦1000 each </p>
+     <button onclick="payWithPaystack(1000)">Buy Now</button>
+  </div>
+
+  <div class="product">
+    <img src="imagess/de.jpeg" alt="Summer Dress">
+    <h3>Soothing and moisturizing facial gel </h3>
+        <p>₦4500</p>
+    <button onclick="payWithPaystack(4500)">Buy Now</button>
+  </div>
+<div class="product">
+    <img src="imagess/ge.jpeg" alt="Summer Dress">
+    <h3>Nivea antiperspirant</h3>
+    <p>₦5500</p>
+    <button onclick="payWithPaystack(5500)">Buy Now</button>
+  </div>
+<div class="product">
+    <img src="imagess/ss.jpeg" alt="Summer Dress">
+    <h3>Collagen face serum</h3>
+    <p>₦3500</p>
+  <button onclick="payWithPaystack(3500)">Buy Now</button>
+  </div>
+
+  <div class="product">
+    <img src="imagess/we.jpeg" alt="Summer Dress">
+    <h3>Facial blade </h3>
+     <p>₦1200</p>
+  <button onclick="payWithPaystack(1200)">Buy Now</button>
+  </div>
+
+  <div class="product">
+    <img src="imagess/aa.jpeg" alt="Summer Dress">
+    <h3>Face mask 1000 each</h3>
+     <p>₦1000</p>
+<button onclick="payWithPaystack(1000)">Buy Now</button>
+  </div>
+
+  <div class="product">
+    <img src="imagess/fg.jpeg " alt="Summer Dress">
+    <h3> 50 ml matelot perfume</h3>
+     <p>₦7500</p>
+    <button onclick="payWithPaystack(7500)">Buy Now</button>
+  </div>
+   <div class="product">
+    <img src="imagess/p1.jpeg " alt="Summer Dress">
+    <h3>Classy and unisex perfume combo</h3>
+ <p>₦11,000</p>
+  <button onclick="payWithPaystack(1100)">Buy Now</button>
+  </div>
+  <div class="product">
+    <img src="imagess/p2.jpeg " alt="Summer Dress">
+    <h3> Juicy Girl Combo</h3>
+     <p>₦1200</p>
+     <button onclick="payWithPaystack(1200)">Buy Now</button>
+  </div>
+  <div class="product">
+    <img src="imagess/p3.jpeg " alt="Summer Dress">
+    <h3> sweet and juicy lip oil</h3>
+    <p>₦1500</p>
+   <button onclick="payWithPaystack(1500)">Buy Now</button>
+  </div>
+  <div class="product">
+    <img src="imagess/p42.jpeg " alt="Summer Dress">
+    <h3>Face facts facial wash</h3>
+      <p>₦9500</p>
+    <button onclick="payWithPaystack(9500)">Buy Now</button>
+   
+  </div>
+
+  <div class="product">
+    <img src="imagess/p41.jpeg " alt="Summer Dress">
+    <h3>Pei mei vitamin C serum</h3>
+  <button onclick="payWithPaystack(3000)">Buy Now</button>
+     <p>₦3000</p>
+  </div>
+</section>
+
+
+
+<center><h1>Women’s Fashion Category</h1></center>
+
+<div class="products">
+  <div class="product">
+    <img src="imagess/pp.jpeg" alt="Summer Dress">
+    <h3>Ladies long sleeve top </h3>
+       <p>₦2000</p>
+  <button onclick="payWithPaystack(2000)">Buy Now</button>
+  </div>
+
+  <div class="product">
+    <img src="imagess/lk.jpeg" alt="Summer Dress">
+    <h3>Flare skirts </h3>
+     <p>₦3500</p>
+    <button onclick="payWithPaystack(3500)">Buy Now</button>
+  </div>
+
+  <div class="product">
+    <img src="imagess/yk.jpeg" alt="Summer Dress">
+    <h3>Poly standard skirts </h3>
+    <p>₦4000</p>
+    <button onclick="payWithPaystack(4000)">Buy Now</button>
+  </div>
+
+  <div class="product">
+    <img src="imagess/ll.jpeg" alt="Summer Dress">
+    <h3>Long sleeve body suits</h3>
+    <p>₦3000</p>
+    <button onclick="payWithPaystack(3000)">Buy Now</button>
+</div>
+
+<div class="product">
+    <img src="imagess/nn.jpeg " alt="Summer Dress">
+     <h3>Tank tops 2500</h3>
+    <p>₦5500</p>
+ <button onclick="payWithPaystack(2500)">Buy Now</button>
+  </div>
+  <div class="product">
+    <img src="imagess/bb.jpeg " alt="Summer Dress">
+    <h3> Scrunchies </h3>
+      <p>₦500</p>
+<button onclick="payWithPaystack(500)">Buy Now</button>
+  </div>
+  <div class="product">
+    <img src="imagess/ph.jpeg " alt="Summer Dress">
+    <h3>Phone suction</h3>
+        <p>₦1500</p>
+<button onclick="payWithPaystack(1500)">Buy Now</button>
+  </div>
+   
+
+  <div class="product">
+    <img src="imagess/s01.jpeg" alt="yara">
+<h3> Yara lataffa sweet feminine combo</h3>
+<p>₦25,000 </p>
+<button onclick="payWithPaystack(2500)">Buy Now</button>
+  </div>
+  <div class="product">
+    <img src="imagess/yk1.jpeg" alt="yara">
+<h3>simple moisturizing skincare combo</h3>
+<p>₦25,000 </p>
+<button onclick="payWithPaystack(2500)">Buy Now</button>
+  </div>
+  <div class="product">
+    <img src="imagess/yk2.jpeg" alt="yara">
+<h3>Face Mask</h3>
+<p>₦1000 </p>
+ <button onclick="payWithPaystack(1000)">Buy Now</button>
+  </div>
+  <div class="product">
+    <img src="imagess/yk3.jpeg" alt="yara">
+<h3> Face Mask </h3>
+<p>₦1000 </p>
+ <button onclick="payWithPaystack(1000)">Buy Now</button>
+  </div>
+  <div class="product">
+    <img src="imagess/yk4.jpeg" alt="yara">
+<h3> Nivea smoothing, hydrating and nourishing body lotion</h3>
+<button onclick="payWithPaystack(8000)">Buy Now</button>
+<p>₦8000 each </p>
+  </div>
+</div>
+</div>
+
+  </div>
+
+  </section>
+
+  <!-- ✅ The Modal -->
+  <div id="imageModal" style="display:none; position:fixed; z-index:2000; left:0; top:0; width:100%; height:100%; background:rgba(0,0,0,0.8); justify-content:center; align-items:center;">
+    <span id="closeModal" style="position:absolute; top:20px; right:30px; color:#fff; font-size:35px; cursor:pointer;">&times;</span>
+    <img id="modalImg" style="max-width:90%; max-height:90%; border-radius:12px; box-shadow:0 4px 20px rgba(0,0,0,0.5);">
+  </div>
+
+  <script src="https://js.paystack.co/v1/inline.js"></script>
+  <script>
+    function payWithPaystack() {
+    var handler = PaystackPop.setup({
+      key: 'pk_live_3156568fc8486aec1ccbc592fac747f643f000bf', // <-- Your LIVE PUBLIC KEY here
+      email: 'customer@email.com',
+      amount: 10000 * 100, // Amount in kobo (₦10000 = ₦100, multiply by 100)
+      currency: "NGN",
+      ref: ''+Math.floor((Math.random() * 1000000000) + 1), // unique reference
+      callback: function(response) {
+        alert('Payment complete! Reference: ' + response.reference);
+        // You can send 'response.reference' to your server for verification
+      },
+      onClose: function() {
+        alert('Transaction was not completed, window closed.');
+      }
+    });
+    handler.openIframe();
+  }
+
+    // ✅ Search & Category Filter
+    const searchInput = document.getElementById("search");
+    const categorySelect = document.getElementById("category");
+    const products = document.querySelectorAll(".product");
+
+    function filterProducts() {
+      const searchText = searchInput.value.toLowerCase();
+      const category = categorySelect.value;
+
+      products.forEach(product => {
+        const name = product.querySelector("h3").textContent.toLowerCase();
+        const productCategory = product.getAttribute("data-category");
+
+        if (
+          (category === "all" || productCategory === category) &&
+          name.includes(searchText)
+        ) {
+          product.style.display = "block";
+        } else {
+          product.style.display = "none";
+        }
+      });
+    }
+
+    searchInput.addEventListener("input", filterProducts);
+    categorySelect.addEventListener("change", filterProducts);
+
+    // ✅ Modal logic
+    document.querySelectorAll('.thumbnail').forEach(img => {
+      img.addEventListener('click', () => {
+        document.getElementById('imageModal').style.display = 'flex';
+        document.getElementById('modalImg').src = img.src;
+      });
+    });
+    document.getElementById('closeModal').onclick = () => {
+      document.getElementById('imageModal').style.display = 'none';
+    };
+    document.getElementById('imageModal').addEventListener('click', (e) => {
+      if (e.target.id === 'imageModal') {
+        document.getElementById('imageModal').style.display = 'none';
+      }
+    });
+  </script>
+
+  <center>
+    <h2>We sell All kinds Of Thrift Wears. Contact: +234 905 153 2904</h2>
+    &copy; 2025 All Rights Reserved
+  </center>
+</body>
+</html>
